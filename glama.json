@@ -1,0 +1,10 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "m-yusufuysal"
+  ],
+  "name": "xyz.baseguard/baseguard-mcp",
+  "url": "https://baseguard.xyz/mcp",
+  "homepage": "https://baseguard.xyz",
+  "repository": "https://github.com/m-yusufuysal/x402"
+}
