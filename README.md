@@ -1,5 +1,7 @@
 # BaseGuard Agent Skills & MCP Registry Manifests
 
+[![x402-token-risk-oracle MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/xyz.baseguard/x402-token-risk-oracle/badges/score.svg)](https://glama.ai/mcp/connectors/xyz.baseguard/x402-token-risk-oracle)
+
 Official Agent Skills (`SKILL.md`), MCP Registry (`server.json`), and Glama (`glama.json`) manifests for [BaseGuard](https://baseguard.xyz) — pay-per-call pre-trade token risk auditing, crypto radar signals, and Ed25519-signed MCP/x402 security evaluations on Base and Solana.
 
 - **Service Base URL:** `https://baseguard.xyz`
