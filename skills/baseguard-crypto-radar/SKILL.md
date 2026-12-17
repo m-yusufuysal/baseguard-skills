@@ -1,6 +1,6 @@
 ---
 name: baseguard-crypto-radar
-description: Real-time crypto arbitrage, perpetual liquidation clusters, Polymarket binary surebets, smart-money wallet PnL, and breaking catalyst signals via BaseGuard x402 APIs. Use when an agent scans cross-exchange spreads, perp squeeze risk, prediction-market mispricings, wallet copy-trade scores, or live radar feeds. Accepts ticker symbols, wallet addresses, or market queries; returns structured JSON signals with Paid-on-Proof billing (chargeOnError: false). Do not use for smart-contract bytecode auditing (use baseguard-token-risk) or MCP server security evaluations (use baseguard-mcp-security-eval).
+description: Real-time crypto arbitrage, perpetual liquidation clusters, Polymarket CLOB ask-depth dislocations, smart-money wallet PnL across 7 EVM chains + Solana, and breaking catalyst signals via BaseGuard x402 APIs. Use when an agent scans cross-exchange spreads, perp squeeze risk, prediction-market mispricings, wallet copy-trade scores, or live radar feeds. Accepts ticker symbols, wallet addresses, or market queries; returns structured JSON signals with Paid-on-Proof billing (chargeOnError: false). Do not use for smart-contract bytecode auditing (use baseguard-token-risk) or MCP server security evaluations (use baseguard-mcp-security-eval).
 ---
 
 # BaseGuard Crypto Radar & Alpha Signals
@@ -13,8 +13,8 @@ Real-time market microstructure, arbitrage, derivatives, and on-chain smart-mone
 | :--- | :---: | :---: | :--- | :--- |
 | `https://baseguard.xyz/api/v1/cex-arb-scanner` | `POST` | `$0.003` | `{ "symbol": "BTC" }` | Cross-exchange spot prices, `bestBuyVenue`, `bestSellVenue`, `spreadBps`, `actionableArb` |
 | `https://baseguard.xyz/api/v1/perp-liquidation-radar` | `POST` | `$0.008` | `{ "symbols": ["BTC","ETH","SOL"], "minRiskScore": 0 }` | Liquidation clusters, squeeze direction, open interest & funding APR |
-| `https://baseguard.xyz/api/v1/polymarket-arb-detector` | `POST` | `$0.01` | `{ "query": "fed", "minLiquidityUsd": 5000, "minEdgePct": 0.2, "limit": 15 }` | Binary surebets (`YES+NO < 1.0`), overpriced books, net edge % & actionable strategy |
-| `https://baseguard.xyz/api/v1/smart-money-pnl` | `POST` | `$0.015` | `{ "wallet": "0x...\|<base58>", "chain": "base\|solana" }` | Wallet activity score, trader archetype classification & copy-trade signal |
+| `https://baseguard.xyz/api/v1/polymarket-arb-detector` | `POST` | `$0.01` | `{ "query": "fed", "minLiquidityUsd": 5000, "minEdgePct": 0.2, "limit": 15 }` | CLOB ask-depth arbitrage (`YES+NO ask < 1.0`), overpriced books, net edge % & strategy |
+| `https://baseguard.xyz/api/v1/smart-money-pnl` | `POST` | `$0.015` | `{ "wallet": "0x...\|<base58>", "chain": "base\|ethereum\|bsc\|arbitrum\|polygon\|optimism\|avalanche\|solana" }` | Wallet activity score, trader archetype classification & copy-trade signal |
 | `https://baseguard.xyz/api/v1/crypto-catalyst-signal` | `POST` | `$0.008` | `{ "symbol": "BTC", "limit": 8 }` | Deduplicated breaking crypto catalysts scored by ticker, direction & impact |
 | `https://baseguard.xyz/api/v1/radar/feed` | `GET` | Free preview / `$0.002` unlocked | Optional `X-API-Key` header | Unified multi-category radar feed (2 items/category free; 8 items/category unlocked) |
 

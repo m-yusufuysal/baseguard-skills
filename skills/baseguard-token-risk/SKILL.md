@@ -1,20 +1,20 @@
 ---
 name: baseguard-token-risk
-description: Pre-trade token security, honeypot simulation, and rug-risk auditing on Base and Solana via BaseGuard x402 APIs. Use when an agent needs to vet an ERC-20 contract on Base or an SPL/Token-2022 mint on Solana before swapping, approving, or routing liquidity. Accepts a 0x EVM address or base58 Solana mint; returns deterministic JSON verdicts (ALLOW/CAUTION/BLOCK), risk scores (0-100), honeypot/tax/liquidity signals, and Paid-on-Proof billing (chargeOnError: false). Do not use for general price-only charts, CEX arbitrage, or non-Base/non-Solana chains.
+description: Pre-trade token security, honeypot simulation, and rug-risk auditing across 7 EVM chains (Base, Ethereum, BSC, Arbitrum, Polygon, Optimism, Avalanche) + Solana via BaseGuard x402 APIs. Use when an agent needs to vet an ERC-20/BEP-20 contract or an SPL/Token-2022 mint before swapping, approving, or routing liquidity. Accepts a 0x EVM address + chain or base58 Solana mint; returns deterministic JSON verdicts (ALLOW/CAUTION/BLOCK), risk scores (0-100), honeypot/tax/liquidity signals, and Paid-on-Proof billing (chargeOnError: false). Do not use for general price-only charts or CEX arbitrage.
 ---
 
-# BaseGuard Token Risk & Pre-Trade Gate
+# BaseGuard Token Risk & Pre-Trade Gate (7 EVM Chains + Solana)
 
-Deterministic on-chain token risk auditing, honeypot simulation, and bundled pre-trade gating on **Base** and **Solana** via `https://baseguard.xyz`.
+Deterministic on-chain token risk auditing, honeypot simulation, and bundled pre-trade gating across **Base, Ethereum, BSC, Arbitrum, Polygon, Optimism, Avalanche, and Solana** via `https://baseguard.xyz`.
 
-## Endpoints & Pricing (USDC on Base Mainnet)
+## Endpoints & Pricing
 
 | Endpoint | Method | Price (USDC) | Input | Output |
 | :--- | :---: | :---: | :--- | :--- |
-| `https://baseguard.xyz/api/v1/token-risk-audit` | `POST` | `$0.004` | `{ "address": "0x..." }` | Bytecode, EIP-1967 proxy, deployer & rug-risk score (`0-100`) |
-| `https://baseguard.xyz/api/v1/deep-honeypot-audit` | `POST` | `$0.02` | `{ "address": "0x..." }` | Deep buy/sell transfer simulation, tax/honeypot & DEX liquidity audit |
+| `https://baseguard.xyz/api/v1/token-risk-audit` | `POST` | `$0.004` | `{ "address": "0x...", "chain": "base\|ethereum\|bsc\|arbitrum\|polygon\|optimism\|avalanche" }` | Bytecode, EIP-1967 proxy, deployer & rug-risk score (`0-100`) |
+| `https://baseguard.xyz/api/v1/deep-honeypot-audit` | `POST` | `$0.01` | `{ "address": "0x...", "chain": "base\|ethereum\|bsc\|arbitrum\|polygon\|optimism\|avalanche" }` | Deep buy/sell transfer simulation, tax/honeypot & DEX liquidity audit |
 | `https://baseguard.xyz/api/v1/solana-token-audit` | `POST` | `$0.004` | `{ "mint": "<base58>" }` | SPL / Token-2022 mintAuthority, freezeAuthority, top-10 concentration & risk score |
-| `https://baseguard.xyz/api/v1/pre-trade-bundle` | `POST` | `$0.006` | `{ "address": "0x...\|<base58>", "chain": "base\|solana", "tradeSizeUsd": 1000 }` | 4-in-1 pre-trade gate: `verdict` (`ALLOW` / `CAUTION` / `BLOCK`), risk score, price, slippage bps & whale flow |
+| `https://baseguard.xyz/api/v1/pre-trade-bundle` | `POST` | `$0.006` | `{ "address": "0x...\|<base58>", "chain": "base\|ethereum\|bsc\|arbitrum\|polygon\|optimism\|avalanche\|solana", "tradeSizeUsd": 1000 }` | 4-in-1 pre-trade gate: `verdict` (`ALLOW` / `CAUTION` / `BLOCK`), risk score, price, slippage bps & whale flow |
 
 ## Payment & Settlement Guarantees
 
@@ -28,7 +28,7 @@ Deterministic on-chain token risk auditing, honeypot simulation, and bundled pre
 When calling `/api/v1/pre-trade-bundle` before executing a swap:
 
 - `ALLOW` — Proceed with execution within your configured slippage tolerance.
-- `CAUTION` — Reduce position size, tighten slippage, or escalate to `/api/v1/deep-honeypot-audit` (`$0.02`) before signing.
+- `CAUTION` — Reduce position size, tighten slippage, or escalate to `/api/v1/deep-honeypot-audit` (`$0.01`) before signing.
 - `BLOCK` — Abort trade immediately. Do not approve or route funds to the contract.
 
 ## Quickstart: `curl`
@@ -114,9 +114,9 @@ export const BASEGUARD_X402_ALLOWLIST = {
 } as const;
 ```
 
-## `$1` Micro-Credit Topup (Prepaid API Key)
+## `$1` Multi-Chain Micro-Credit Topup (22 Deposit Rails)
 
-Avoid per-call x402 signing overhead by pre-funding a `bg_live_...` API key with as little as `$1` USDC on Base Mainnet (deposits of `$10`/`$25`/`$50` unlock `+5%`/`+10%`/`+15%` bonus credits):
+Avoid per-call x402 signing overhead by pre-funding a `bg_live_...` API key starting at `$1` (`$10`/`$25`/`$50` unlock `+5%`/`+10%`/`+15%` bonus credits) using `USDC`, `USDT`, or native coins (`ETH`, `BNB`, `POL`, `AVAX`, `SOL`) across Base, Ethereum, BSC, Arbitrum, Polygon, Optimism, Avalanche & Solana: `/credits` or `POST /api/v1/credits/topup`.
 
 1. **Request a quote:**
    ```bash

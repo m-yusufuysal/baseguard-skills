@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "xyz.baseguard/baseguard-mcp",
-  "description": "Pre-trade token risk, honeypot audits, crypto arb radar, and MCP security evals via x402 on Base.",
+  "description": "59 x402 APIs & 42 MCP tools across 7 EVM chains & Solana: token risk, wallet & market alerts.",
   "repository": {
     "url": "https://github.com/m-yusufuysal/x402",
     "source": "github"
   },
-  "version": "2.5.0",
+  "version": "2.5.1",
   "remotes": [
     {
       "type": "streamable-http",
