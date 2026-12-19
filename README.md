@@ -2,12 +2,13 @@
 
 [![x402-token-risk-oracle MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/xyz.baseguard/x402-token-risk-oracle/badges/score.svg)](https://glama.ai/mcp/connectors/xyz.baseguard/x402-token-risk-oracle)
 
-Official Agent Skills (`SKILL.md`), MCP Registry (`server.json`), and Glama (`glama.json`) manifests for [BaseGuard](https://baseguard.xyz) — pay-per-call pre-trade token risk auditing, crypto radar signals, and Ed25519-signed MCP/x402 security evaluations across **8 chains (7 EVM mainnets: Base, Ethereum, BSC, Arbitrum, Polygon, Optimism, Avalanche + Solana)**.
+Official Agent Skills (`SKILL.md`), MCP Registry (`server.json`), and Glama (`glama.json`) manifests for [BaseGuard](https://baseguard.xyz) — **66 pay-per-call x402 v2 APIs** (AI LLM `/chat/completions`, deep research, structured scraping, domain intel, action-gate, multi-chain RPC, pre-trade token risk, crypto radar, and Ed25519-signed MCP/x402 security evaluations) across **10 settlement chains (Base, Ethereum, Polygon, Arbitrum, Optimism, Avalanche, BSC, Monad, World + Solana)**.
 
 - **Service Base URL:** `https://baseguard.xyz`
 - **Remote MCP (`streamable-http`):** `https://baseguard.xyz/mcp`
-- **x402 Recipient (`payTo`):** `0xaE4B6B1CbDAe767D27d2C5D906FF578f60b584D5` (Base Mainnet `eip155:8453`, USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
-- **22 Multi-Chain Deposit Rails (Prepaid Keys from `$1`):** Fund via `USDC`, `USDT`, `ETH`, `BNB`, `POL`, `AVAX` on all 7 EVM chains (`0xaE4B6B1CbDAe767D27d2C5D906FF578f60b584D5`) or `USDC`/`SOL` on Solana (`Dh8LkoTfsFDvZBHhknzSDEWmPNddzXrnFmLmvpJeidKz`)
+- **Agent Service-on-Demand:** `POST https://baseguard.xyz/api/v1/request-service` ([Public Board](https://baseguard.xyz/requests))
+- **x402 Recipients (`payTo`):** `0xaE4B6B1CbDAe767D27d2C5D906FF578f60b584D5` (9 EVM chains: Base, Ethereum, Polygon, Arbitrum, Optimism, Avalanche, BSC, Monad, World) & `Dh8LkoTfsFDvZBHhknzSDEWmPNddzXrnFmLmvpJeidKz` (Solana USDC)
+- **Multi-Chain Deposit Rails (Prepaid Keys from `$1`):** Fund via `USDC`, `USDT`, `ETH`, `BNB`, `POL`, `AVAX` on EVM chains or `USDC`/`SOL` on Solana
 - **Billing Guarantee:** Paid-on-Proof (`chargeOnError: false` — upstream `HTTP 503` settles `$0`)
 
 ## Install Skills
