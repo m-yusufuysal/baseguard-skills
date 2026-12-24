@@ -35,6 +35,16 @@ npx clawhub@latest install baseguard-mcp-security-eval
 | `baseguard-crypto-radar` | [`skills/baseguard-crypto-radar/SKILL.md`](skills/baseguard-crypto-radar/SKILL.md) | `cex-arb-scanner` (`$0.003`), `perp-liquidation-radar` (`$0.008`), `polymarket-arb-detector` (`$0.01`), `smart-money-pnl` (`$0.015`, 8 chains), `crypto-catalyst-signal` (`$0.008`), `GET /api/v1/radar/feed` |
 | `baseguard-mcp-security-eval` | [`skills/baseguard-mcp-security-eval/SKILL.md`](skills/baseguard-mcp-security-eval/SKILL.md) | `POST /api/v1/mcp-security-eval` (`$0.25` Ed25519-signed audit), `GET /api/v1/ledger` (hash-chained public score ledger) |
 
+## Bankr Skill
+
+`bankr/baseguard/` is the BaseGuard skill for [Bankr](https://bankr.bot) agents, laid out for the [Bankr skills catalog](https://github.com/BankrBot/skills): `SKILL.md`, `catalog.json`, `logo.png` and `references/agent-wall.md`.
+
+It covers pre-payment security checks paid per call in USDC on Base via x402 (`quick-vet`, `token-risk-audit`, `pre-trade-bundle`, `deep-honeypot-audit`, `wallet-compliance-check`, `tx-firewall`, `url-phishing-check`, `x402-trust-check`) and reading or claiming a tile on the [$1M Agent Wall](https://baseguard.xyz/wall).
+
+```
+install the baseguard skill from https://github.com/m-yusufuysal/baseguard-skills/tree/main/bankr/baseguard
+```
+
 ## Remote MCP Connection
 
 Add BaseGuard to Claude Desktop, Cursor, Windsurf, or any MCP-compatible client using `streamable-http`:
