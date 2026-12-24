@@ -25,6 +25,7 @@ npx skills add m-yusufuysal/baseguard-skills
 npx clawhub@latest install baseguard-token-risk
 npx clawhub@latest install baseguard-crypto-radar
 npx clawhub@latest install baseguard-mcp-security-eval
+npx clawhub@latest install baseguard-web-guard
 ```
 
 ## Included Skills
@@ -34,6 +35,7 @@ npx clawhub@latest install baseguard-mcp-security-eval
 | `baseguard-token-risk` | [`skills/baseguard-token-risk/SKILL.md`](skills/baseguard-token-risk/SKILL.md) | `token-risk-audit` (`$0.004`), `deep-honeypot-audit` (`$0.01`), `solana-token-audit` (`$0.004`), `pre-trade-bundle` (`$0.006`) across 7 EVM chains + Solana; `$1` 22-rail topup |
 | `baseguard-crypto-radar` | [`skills/baseguard-crypto-radar/SKILL.md`](skills/baseguard-crypto-radar/SKILL.md) | `cex-arb-scanner` (`$0.003`), `perp-liquidation-radar` (`$0.008`), `polymarket-arb-detector` (`$0.01`), `smart-money-pnl` (`$0.015`, 8 chains), `crypto-catalyst-signal` (`$0.008`), `GET /api/v1/radar/feed` |
 | `baseguard-mcp-security-eval` | [`skills/baseguard-mcp-security-eval/SKILL.md`](skills/baseguard-mcp-security-eval/SKILL.md) | `POST /api/v1/mcp-security-eval` (`$0.25` Ed25519-signed audit), `GET /api/v1/ledger` (hash-chained public score ledger) |
+| `baseguard-web-guard` | [`skills/baseguard-web-guard/SKILL.md`](skills/baseguard-web-guard/SKILL.md) | Non-crypto web & MCP safety: free keyless `url-phishing-check` (10/day), prompt-injection-safe `web-extract-md`, `clean-extract`, `pdf-to-markdown`, `agent-web-search`, `mcp-security-eval` |
 
 ## Bankr Skill
 
